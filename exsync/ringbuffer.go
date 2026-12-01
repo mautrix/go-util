@@ -62,24 +62,6 @@ func (rb *RingBuffer[Key, Value]) Iter(callback func(key Key, val Value) error) 
 	return rb.unlockedIter(callback)
 }
 
-func MapRingBuffer[Key comparable, Value, Output any](rb *RingBuffer[Key, Value], callback func(key Key, val Value) (Output, error)) ([]Output, error) {
-	rb.lock.RLock()
-	defer rb.lock.RUnlock()
-	output := make([]Output, 0, rb.size)
-	err := rb.unlockedIter(func(key Key, val Value) error {
-		item, err := callback(key, val)
-		if err != nil {
-			if errors.Is(err, SkipItem) {
-				return nil
-			}
-			return err
-		}
-		output = append(output, item)
-		return nil
-	})
-	return output, err
-}
-
 func (rb *RingBuffer[Key, Value]) Size() int {
 	rb.lock.RLock()
 	defer rb.lock.RUnlock()
