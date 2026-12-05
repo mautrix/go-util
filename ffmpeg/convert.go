@@ -159,3 +159,143 @@ func ConvertBytes(ctx context.Context, data []byte, outputExtension string, inpu
 	}
 	return os.ReadFile(outputPath)
 }
+
+func DemuxerFromMime(mime string) string {
+	mime = strings.ToLower(strings.TrimSpace(strings.SplitN(mime, ";", 2)[0]))
+	switch mime {
+	case "video/mp4", "audio/mp4", "application/mp4", "video/x-m4v", "audio/m4a", "audio/x-m4a":
+		return "mp4"
+	case "video/quicktime", "video/x-quicktime":
+		return "mov"
+	case "video/webm", "audio/webm":
+		return "webm"
+	case "video/matroska", "audio/matroska", "video/x-matroska", "audio/x-matroska", "application/x-matroska":
+		return "matroska"
+	case "video/avi", "video/x-avi", "video/msvideo", "video/x-msvideo":
+		return "avi"
+	case "video/mpeg", "video/x-mpeg", "video/x-mpeg2", "video/x-vob", "video/dvd":
+		return "mpeg"
+	case "video/mp2t", "video/mpegts", "video/x-mpegts":
+		return "mpegts"
+	case "video/x-flv", "video/flv":
+		return "flv"
+	case "video/x-ms-wmv", "video/x-ms-asf", "video/x-ms-wm", "audio/x-ms-wma", "application/vnd.ms-asf":
+		return "asf"
+	case "video/3gpp", "audio/3gpp":
+		return "3gp"
+	case "video/3gpp2", "audio/3gpp2":
+		return "3g2"
+	case "video/ogg", "audio/ogg", "application/ogg":
+		return "ogg"
+	//case "video/dv", "video/x-dv":
+	//	return "dv"
+	//case "application/mxf", "video/mxf":
+	//	return "mxf"
+	//case "application/vnd.rn-realmedia", "application/vnd.rn-realmedia-vbr", "audio/vnd.rn-realaudio", "audio/x-pn-realaudio":
+	//	return "rm"
+
+	case "video/h264", "video/avc", "video/x-h264":
+		return "h264"
+	case "video/h265", "video/hevc", "video/x-h265":
+		return "hevc"
+	case "video/h266", "video/vvc":
+		return "vvc"
+	//case "video/h263":
+	//	return "h263"
+	//case "video/h261":
+	//	return "h261"
+	//case "video/mp4v-es":
+	//	return "m4v"
+	//case "video/mjpeg", "video/x-motion-jpeg":
+	//	return "mjpeg"
+	//case "video/x-ivf":
+	//	return "ivf"
+	//case "video/x-yuv4mpeg":
+	//	return "yuv4mpegpipe"
+
+	case "audio/mpeg", "audio/mp3", "audio/x-mp3", "audio/mp2", "audio/x-mpeg", "audio/mpeg3", "audio/x-mpeg-3":
+		return "mp3"
+	case "audio/aac", "audio/x-aac", "audio/aacp", "audio/aac-adts", "audio/vnd.dlna.adts":
+		return "aac"
+	case "audio/wav", "audio/wave", "audio/x-wav", "audio/vnd.wave":
+		return "wav"
+	case "audio/flac", "audio/x-flac":
+		return "flac"
+	case "audio/opus", "audio/x-opus", "audio/vorbis", "audio/x-vorbis", "audio/x-vorbis+ogg":
+		return "ogg"
+	case "audio/aiff", "audio/x-aiff", "audio/aif", "audio/x-aif":
+		return "aiff"
+	case "audio/caf", "audio/x-caf":
+		return "caf"
+	//case "audio/basic", "audio/au", "audio/x-au", "audio/x-snd":
+	//	return "au"
+	//case "audio/ac3", "audio/x-ac3":
+	//	return "ac3"
+	//case "audio/eac3", "audio/x-eac3":
+	//	return "eac3"
+	//case "audio/ac4":
+	//	return "ac4"
+	//case "audio/vnd.dts", "audio/dts", "audio/x-dts":
+	//	return "dts"
+	//case "audio/vnd.dts.hd", "audio/dtshd":
+	//	return "dtshd"
+	//case "audio/truehd", "audio/x-truehd":
+	//	return "truehd"
+	//case "audio/amr", "audio/amr-wb":
+	//	return "amr"
+	//case "audio/ape", "audio/x-ape", "audio/monkeys-audio":
+	//	return "ape"
+	//case "audio/wavpack", "audio/x-wavpack":
+	//	return "wv"
+	//case "audio/tta", "audio/x-tta":
+	//	return "tta"
+	//case "audio/dsf", "audio/x-dsf":
+	//	return "dsf"
+	//case "audio/x-gsm":
+	//	return "gsm"
+	//case "audio/x-voc":
+	//	return "voc"
+
+	//case "audio/l16":
+	//	return "s16be"
+	//case "audio/l24":
+	//	return "s24be"
+	//case "audio/l8":
+	//	return "u8"
+	//case "audio/pcmu", "audio/x-mulaw":
+	//	return "mulaw"
+	//case "audio/pcma", "audio/x-alaw":
+	//	return "alaw"
+
+	case "image/jpeg", "image/jpg", "image/pjpeg":
+		return "jpeg_pipe"
+	case "image/png", "image/x-png":
+		return "png_pipe"
+	case "image/apng", "image/vnd.mozilla.apng":
+		return "apng"
+	case "image/gif":
+		return "gif"
+	case "image/webp":
+		return "webp_pipe"
+	case "image/bmp", "image/x-bmp", "image/x-ms-bmp":
+		return "bmp_pipe"
+	case "image/tiff", "image/x-tiff":
+		return "tiff_pipe"
+	case "image/x-icon", "image/vnd.microsoft.icon":
+		return "ico"
+	case "image/avif", "image/heif", "image/heic", "image/heif-sequence", "image/heic-sequence":
+		return "mov"
+	case "image/jxl":
+		return "jpegxl_pipe"
+
+	//case "application/vnd.apple.mpegurl", "application/x-mpegurl", "application/mpegurl", "audio/mpegurl", "audio/x-mpegurl":
+	//	return "hls"
+	//case "application/dash+xml":
+	//	return "dash"
+	//case "application/sdp":
+	//	return "sdp"
+
+	default:
+		return ""
+	}
+}
