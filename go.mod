@@ -7,12 +7,12 @@ toolchain go1.27.4
 require (
 	github.com/DATA-DOG/go-sqlmock v1.5.2
 	github.com/mattn/go-sqlite3 v1.14.53
-	github.com/petermattis/goid v0.0.0-20261109124353-7cfa343ad0ab
+	github.com/petermattis/goid v0.0.0-20261202000921-637b57f4e54c
 	github.com/rs/zerolog v1.35.1
 	github.com/stretchr/testify v1.12.0
-	golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4
+	golang.org/x/exp v0.0.0-20261204235906-32bfc6760be1
 	golang.org/x/mod v0.43.0
-	golang.org/x/net v0.62.0
+	golang.org/x/net v0.63.0
 	golang.org/x/sys v0.50.0
 	golang.org/x/text v0.44.0
 	google.golang.org/protobuf v1.36.12
