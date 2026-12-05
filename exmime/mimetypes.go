@@ -42,7 +42,7 @@ var MimeExtensionSanityOverrides = map[string]string{
 }
 
 func ExtensionFromMimetype(mimetype string) string {
-	ext, ok := MimeExtensionSanityOverrides[strings.Split(mimetype, ";")[0]]
+	ext, ok := MimeExtensionSanityOverrides[Trim(mimetype)]
 	if !ok {
 		exts, _ := mime.ExtensionsByType(mimetype)
 		if len(exts) > 0 {
@@ -50,4 +50,12 @@ func ExtensionFromMimetype(mimetype string) string {
 		}
 	}
 	return ext
+}
+
+func Trim(mimetype string) string {
+	semi := strings.IndexByte(mimetype, ';')
+	if semi >= 0 {
+		mimetype = mimetype[:semi]
+	}
+	return strings.ToLower(strings.TrimSpace(mimetype))
 }

@@ -161,8 +161,7 @@ func ConvertBytes(ctx context.Context, data []byte, outputExtension string, inpu
 }
 
 func DemuxerFromMime(mime string) string {
-	mime = strings.ToLower(strings.TrimSpace(strings.SplitN(mime, ";", 2)[0]))
-	switch mime {
+	switch exmime.Trim(mime) {
 	case "video/mp4", "audio/mp4", "application/mp4", "video/x-m4v", "audio/m4a", "audio/x-m4a":
 		return "mp4"
 	case "video/quicktime", "video/x-quicktime":
