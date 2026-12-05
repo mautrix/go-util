@@ -5,6 +5,7 @@
 * *(exsync)* Added PushOrReplace method for RingBuffer.
 * *(ffmpeg)* Added utility to get demuxer name from mime type.
 * *(exmime)* Added `Trim` function for removing mime parameters.
+* *(exmaps)* Added utilities to get the first entry in a map.
 
 # v0.11.1 (2026-11-16)
 
