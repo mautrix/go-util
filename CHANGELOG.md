@@ -1,3 +1,11 @@
+# v0.11.2 (unreleased)
+
+* *(l10n)* Added simple message localization framework.
+* *(shape)* Added helper for logging payload structure without values.
+* *(exsync)* Added PushOrReplace method for RingBuffer.
+* *(ffmpeg)* Added utility to get demuxer name from mime type.
+* *(exmime)* Added `Trim` function for removing mime parameters.
+
 # v0.11.1 (2026-11-16)
 
 * *(requestlog)* Added options to configure log levels used for requests.
