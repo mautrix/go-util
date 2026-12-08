@@ -257,8 +257,8 @@ func DemuxerFromMime(mime string) string {
 	//	return "dtshd"
 	//case "audio/truehd", "audio/x-truehd":
 	//	return "truehd"
-	//case "audio/amr", "audio/amr-wb":
-	//	return "amr"
+	case "audio/amr", "audio/amr-wb":
+		return "amr"
 	//case "audio/ape", "audio/x-ape", "audio/monkeys-audio":
 	//	return "ape"
 	//case "audio/wavpack", "audio/x-wavpack":
