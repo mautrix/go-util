@@ -159,7 +159,7 @@ func ConvertBytes(ctx context.Context, data []byte, outputExtension string, inpu
 		inputArgs = append(inputArgs, "-f", demuxer)
 	}
 
-	inputFile, err := os.OpenFile(inputFileName, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+	inputFile, err := os.OpenFile(inputFileName, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o640)
 	if err != nil {
 		return nil, fmt.Errorf("failed to open input file: %w", err)
 	}
