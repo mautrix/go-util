@@ -13,6 +13,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/rs/zerolog"
@@ -150,6 +151,13 @@ func ConvertBytes(ctx context.Context, data []byte, outputExtension string, inpu
 	}
 	defer cleanupTemp()
 	inputFileName := fmt.Sprintf("%s/input%s", tempdir, exmime.ExtensionFromMimetype(inputMime))
+	if !slices.Contains(inputArgs, "-f") {
+		demuxer := DemuxerFromMime(inputMime)
+		if demuxer == "" {
+			return nil, fmt.Errorf("no demuxer found for mimetype %s", inputMime)
+		}
+		inputArgs = append(inputArgs, "-f", demuxer)
+	}
 
 	inputFile, err := os.OpenFile(inputFileName, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
 	if err != nil {
