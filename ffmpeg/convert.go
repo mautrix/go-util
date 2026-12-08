@@ -125,8 +125,8 @@ func ConvertPathWithDestination(ctx context.Context, inputFile string, outputFil
 	return nil
 }
 
-var CreateTempDirFunc = func(ctx context.Context) (string, func(), error) {
-	tempdir, err := os.MkdirTemp("", "mautrix_ffmpeg_*")
+var CreateTempDirFunc = func(ctx context.Context, name string) (string, func(), error) {
+	tempdir, err := os.MkdirTemp("", name+"_*")
 	return tempdir, func() {
 		if tempdir != "" {
 			_ = os.RemoveAll(tempdir)
@@ -145,7 +145,7 @@ var CreateTempDirFunc = func(ctx context.Context) (string, func(), error) {
 //
 // Returns: the converted data
 func ConvertBytes(ctx context.Context, data []byte, outputExtension string, inputArgs []string, outputArgs []string, inputMime string) ([]byte, error) {
-	tempdir, cleanupTemp, err := CreateTempDirFunc(ctx)
+	tempdir, cleanupTemp, err := CreateTempDirFunc(ctx, "mautrix_ffmpeg")
 	if err != nil {
 		return nil, err
 	}

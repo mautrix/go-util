@@ -105,11 +105,11 @@ func FFmpegConvert(ctx context.Context, input io.Reader, outputFile string, widt
 		return nil, fmt.Errorf("ffmpeg is not available")
 	}
 
-	tmpDir, err := os.MkdirTemp("", "lottieconvert")
+	tmpDir, cleanupTemp, err := ffmpeg.CreateTempDirFunc(ctx, "lottieconvert")
 	if err != nil {
 		return
 	}
-	defer os.RemoveAll(tmpDir)
+	defer cleanupTemp()
 
 	err = Convert(ctx, input, tmpDir+"/out_", nil, "pngs", width, height, strconv.Itoa(fps))
 	if err != nil {
