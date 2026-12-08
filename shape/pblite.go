@@ -9,6 +9,8 @@ package shape
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
+	"io"
 	"slices"
 	"strconv"
 	"strings"
@@ -32,7 +34,9 @@ func Pblite(data []byte) string {
 	dec := json.NewDecoder(bytes.NewReader(data))
 	dec.UseNumber()
 	var message []any
-	if dec.Decode(&message) != nil || dec.More() {
+	if dec.Decode(&message) != nil || message == nil {
+		return "invalid"
+	} else if _, err := dec.Token(); !errors.Is(err, io.EOF) {
 		return "invalid"
 	}
 	return PbliteValue(message)
