@@ -124,6 +124,15 @@ func ConvertPathWithDestination(ctx context.Context, inputFile string, outputFil
 	return nil
 }
 
+var CreateTempDirFunc = func(ctx context.Context) (string, func(), error) {
+	tempdir, err := os.MkdirTemp("", "mautrix_ffmpeg_*")
+	return tempdir, func() {
+		if tempdir != "" {
+			_ = os.RemoveAll(tempdir)
+		}
+	}, err
+}
+
 // ConvertBytes converts media data using ffmpeg.
 //
 // Args:
@@ -135,11 +144,11 @@ func ConvertPathWithDestination(ctx context.Context, inputFile string, outputFil
 //
 // Returns: the converted data
 func ConvertBytes(ctx context.Context, data []byte, outputExtension string, inputArgs []string, outputArgs []string, inputMime string) ([]byte, error) {
-	tempdir, err := os.MkdirTemp("", "mautrix_ffmpeg_*")
+	tempdir, cleanupTemp, err := CreateTempDirFunc(ctx)
 	if err != nil {
 		return nil, err
 	}
-	defer os.RemoveAll(tempdir)
+	defer cleanupTemp()
 	inputFileName := fmt.Sprintf("%s/input%s", tempdir, exmime.ExtensionFromMimetype(inputMime))
 
 	inputFile, err := os.OpenFile(inputFileName, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
