@@ -7,6 +7,7 @@
 package dbutil
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"fmt"
@@ -220,8 +221,11 @@ type PoolConfig struct {
 	MaxOpenConns int `yaml:"max_open_conns"`
 	MaxIdleConns int `yaml:"max_idle_conns"`
 
-	ConnMaxIdleTime string `yaml:"conn_max_idle_time"`
-	ConnMaxLifetime string `yaml:"conn_max_lifetime"`
+	ConnMaxIdleTime string `yaml:"max_conn_idle_time"`
+	ConnMaxLifetime string `yaml:"max_conn_lifetime"`
+
+	LegacyConnMaxIdleTime string `yaml:"conn_max_idle_time"`
+	LegacyConnMaxLifetime string `yaml:"conn_max_lifetime"`
 }
 
 type Config struct {
@@ -262,17 +266,22 @@ func (db *Database) configure(rawDB *sql.DB, cfg PoolConfig) error {
 
 	rawDB.SetMaxOpenConns(cfg.MaxOpenConns)
 	rawDB.SetMaxIdleConns(cfg.MaxIdleConns)
-	if len(cfg.ConnMaxIdleTime) > 0 {
-		maxIdleTimeDuration, err := time.ParseDuration(cfg.ConnMaxIdleTime)
+	if cfg.LegacyConnMaxIdleTime != "" || cfg.LegacyConnMaxLifetime != "" {
+		db.Log.Warn("Legacy conn_max_idle_time/conn_max_lifetime values are set in the config")
+	}
+	maxConnIdleTime := cmp.Or(cfg.ConnMaxIdleTime, cfg.LegacyConnMaxIdleTime)
+	if len(maxConnIdleTime) > 0 {
+		maxIdleTimeDuration, err := time.ParseDuration(maxConnIdleTime)
 		if err != nil {
 			return fmt.Errorf("failed to parse max_conn_idle_time: %w", err)
 		}
 		rawDB.SetConnMaxIdleTime(maxIdleTimeDuration)
 	}
-	if len(cfg.ConnMaxLifetime) > 0 {
-		maxLifetimeDuration, err := time.ParseDuration(cfg.ConnMaxLifetime)
+	maxConnLifetime := cmp.Or(cfg.ConnMaxLifetime, cfg.LegacyConnMaxLifetime)
+	if len(maxConnLifetime) > 0 {
+		maxLifetimeDuration, err := time.ParseDuration(maxConnLifetime)
 		if err != nil {
-			return fmt.Errorf("failed to parse max_conn_idle_time: %w", err)
+			return fmt.Errorf("failed to parse max_conn_lifetime: %w", err)
 		}
 		rawDB.SetConnMaxLifetime(maxLifetimeDuration)
 	}
