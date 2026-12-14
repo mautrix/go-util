@@ -1,11 +1,17 @@
 # v0.11.2 (unreleased)
 
 * *(l10n)* Added simple message localization framework.
-* *(shape)* Added helper for logging payload structure without values.
 * *(exsync)* Added PushOrReplace method for RingBuffer.
 * *(ffmpeg)* Added utility to get demuxer name from mime type.
+* *(ffmpeg)* Added option to override entire `Probe` method.
+* *(ffmpeg,lottie)* Added option to customize how temp dirs are created for
+  `ConvertBytes` and `FFmpegConvert`.
+* *(ffmpeg)* Changed `ConvertBytes` to only allow known input mime types.
 * *(exmime)* Added `Trim` function for removing mime parameters.
 * *(exmaps)* Added utilities to get the first entry in a map.
+* *(exos)* Added shared type for customizable temp file creation.
+* *(shape)* Added helper for logging payload structure without values.
+* *(dbutil)* Fixed YAML keys for max idle/lifetime of connections.
 
 # v0.11.1 (2026-11-16)
 
