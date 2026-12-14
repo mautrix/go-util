@@ -39,7 +39,7 @@ func Supported() bool {
 	return ffmpegPath != ""
 }
 
-var executor = func(ctx context.Context, args []string) error {
+func DefaultExecutor(ctx context.Context, args []string) error {
 	if ffmpegPath == "" {
 		return fmt.Errorf("ffmpeg not found in $PATH")
 	}
@@ -50,6 +50,8 @@ var executor = func(ctx context.Context, args []string) error {
 	cmd.Stderr = logWriter
 	return cmd.Run()
 }
+
+var executor = DefaultExecutor
 
 // SetExecutor overrides the function used to create the ffmpeg subprocess.
 //

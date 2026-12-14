@@ -110,10 +110,7 @@ var ffprobeDefaultParams = []string{"-hide_banner", "-loglevel", "warning", "-pr
 
 var ProbeOverride func(ctx context.Context, path string) (*ProbeResult, error)
 
-func Probe(ctx context.Context, path string) (*ProbeResult, error) {
-	if ProbeOverride != nil {
-		return ProbeOverride(ctx, path)
-	}
+func DefaultProbe(ctx context.Context, path string) (*ProbeResult, error) {
 	ctxLog := zerolog.Ctx(ctx).With().Str("command", "ffmpeg").Logger()
 	logWriter := exzerolog.NewLogWriter(ctxLog).WithLevel(zerolog.WarnLevel)
 	cmd := exec.CommandContext(ctx, ffprobePath, append(ffprobeDefaultParams, path)...)
@@ -132,4 +129,11 @@ func Probe(ctx context.Context, path string) (*ProbeResult, error) {
 	}
 
 	return &result, nil
+}
+
+func Probe(ctx context.Context, path string) (*ProbeResult, error) {
+	if ProbeOverride != nil {
+		return ProbeOverride(ctx, path)
+	}
+	return DefaultProbe(ctx, path)
 }
