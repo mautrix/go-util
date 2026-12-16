@@ -117,6 +117,7 @@ func DefaultProbe(ctx context.Context, path string) (*ProbeResult, error) {
 	var stdout bytes.Buffer
 	cmd.Stderr = logWriter
 	cmd.Stdout = &stdout
+	ctxLog.Debug().Str("path", path).Msg("Executing ffprobe")
 	err := cmd.Run()
 	if err != nil {
 		return nil, fmt.Errorf("failed to run ffprobe: %w", err)

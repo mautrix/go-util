@@ -48,6 +48,7 @@ func DefaultExecutor(ctx context.Context, args []string) error {
 	logWriter := exzerolog.NewLogWriter(ctxLog).WithLevel(zerolog.WarnLevel)
 	cmd.Stdout = logWriter
 	cmd.Stderr = logWriter
+	ctxLog.Debug().Strs("args", args).Msg("Executing ffmpeg")
 	return cmd.Run()
 }
 
