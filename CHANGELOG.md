@@ -1,4 +1,4 @@
-# v0.11.2 (unreleased)
+# v0.12.0 (2026-12-16)
 
 * *(l10n)* Added simple message localization framework.
 * *(exsync)* Added PushOrReplace method for RingBuffer.

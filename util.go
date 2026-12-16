@@ -6,8 +6,8 @@
 
 package util
 
-const Version = "v0.11.1"
+const Version = "v0.12.0"
 
 func VersionArray() [3]uint {
-	return [3]uint{0, 11, 1}
+	return [3]uint{0, 12, 0}
 }

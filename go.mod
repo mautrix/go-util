@@ -2,19 +2,19 @@ module go.mau.fi/util
 
 go 1.26.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/DATA-DOG/go-sqlmock v1.5.2
-	github.com/mattn/go-sqlite3 v1.14.53
-	github.com/petermattis/goid v0.0.0-20261202000921-637b57f4e54c
+	github.com/mattn/go-sqlite3 v1.14.55
+	github.com/petermattis/goid v0.0.0-20261216001037-62aa10022a66
 	github.com/rs/zerolog v1.35.1
 	github.com/stretchr/testify v1.12.0
-	golang.org/x/exp v0.0.0-20261204235906-32bfc6760be1
-	golang.org/x/mod v0.43.0
-	golang.org/x/net v0.63.0
-	golang.org/x/sys v0.50.0
-	golang.org/x/text v0.44.0
+	golang.org/x/exp v0.0.0-20261214193729-c46b427933ef
+	golang.org/x/mod v0.44.0
+	golang.org/x/net v0.65.0
+	golang.org/x/sys v0.51.0
+	golang.org/x/text v0.45.0
 	google.golang.org/protobuf v1.36.12
 	gopkg.in/yaml.v3 v3.0.1
 )
