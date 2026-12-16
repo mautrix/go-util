@@ -9,6 +9,7 @@ package exsync
 import (
 	"fmt"
 	"sync"
+	"sync/atomic"
 )
 
 type lockWithRefCount struct {
@@ -68,7 +69,11 @@ func (km *KeyedMutex[Key]) TryLock(k Key) bool {
 func (km *KeyedMutex[Key]) WithLock(k Key) func() {
 	l := km.getLock(k)
 	l.Lock()
+	var unlocked atomic.Bool
 	return func() {
+		if unlocked.Swap(true) {
+			return
+		}
 		km.lockSelf()
 		defer km.lock.Unlock()
 		km.unlock(k, l)
