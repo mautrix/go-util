@@ -14,6 +14,7 @@ import (
 	"image/color"
 	"image/png"
 	"os"
+	"path/filepath"
 	"slices"
 
 	"go.mau.fi/util/ffmpeg"
@@ -31,27 +32,22 @@ func makeWaveformArgs(samples, maxValue int) []string {
 }
 
 func Generate(ctx context.Context, inputFile string, samples, maxValue int) ([]int, error) {
-	tempFile, err := os.CreateTemp("", "waveform-*.png")
+	tempDir, cleanup, err := ffmpeg.CreateTempDirFunc(ctx, "waveform")
 	if err != nil {
-		return nil, fmt.Errorf("failed to create temp file: %w", err)
+		return nil, fmt.Errorf("failed to create temp dir: %w", err)
 	}
-	_ = tempFile.Close()
-	_ = os.Remove(tempFile.Name())
-	err = ffmpeg.ConvertPathWithDestination(ctx, inputFile, tempFile.Name(), nil, makeWaveformArgs(samples, maxValue), false)
+	defer cleanup()
+	outputFile := filepath.Join(tempDir, "waveform.png")
+	err = ffmpeg.ConvertPathWithDestination(ctx, inputFile, outputFile, nil, makeWaveformArgs(samples, maxValue), false)
 	if err != nil {
 		return nil, fmt.Errorf("failed to generate waveform png with ffmpeg: %w", err)
 	}
-	defer func() {
-		_ = os.Remove(tempFile.Name())
-	}()
-	tempFile, err = os.Open(tempFile.Name())
+	tempFile, err := os.Open(outputFile)
 	if err != nil {
 		return nil, fmt.Errorf("failed to reopen temp file: %w", err)
 	}
-	defer func() {
-		_ = tempFile.Close()
-	}()
 	decoded, err := png.Decode(tempFile)
+	_ = tempFile.Close()
 	if err != nil {
 		return nil, fmt.Errorf("failed to decode waveform png: %w", err)
 	}
