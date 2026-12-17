@@ -18,7 +18,11 @@ var Escaper = strings.NewReplacer(
 	"#", `\#`,
 	"@", `\@`,
 	"*", `\*`,
-	"?", `\?`)
+	"?", `\?`,
+	"!", `\!`,
+	"{", `\{`,
+	"[", `\[`,
+)
 
 // Path returns a GJSON path pointing at a nested object, with each provided string being a key.
 func Path(path ...string) string {
