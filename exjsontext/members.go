@@ -29,6 +29,7 @@ func Members(dec *jsontext.Decoder) iter.Seq2[string, error] {
 			return
 		}
 		depth := dec.StackDepth()
+		_, parentLength := dec.StackIndex(depth - 1)
 		for dec.PeekKind() != jsontext.KindEndObject {
 			tok, err := dec.ReadToken()
 			if err != nil {
@@ -39,7 +40,7 @@ func Members(dec *jsontext.Decoder) iter.Seq2[string, error] {
 			if !yield(tok.String(), nil) {
 				return
 			}
-			if err = finishValue(dec, depth, nameLength); err != nil {
+			if err = finishValue(dec, depth, parentLength, nameLength); err != nil {
 				yield("", err)
 				return
 			}
@@ -50,13 +51,13 @@ func Members(dec *jsontext.Decoder) iter.Seq2[string, error] {
 	}
 }
 
-func finishValue(dec *jsontext.Decoder, depth int, nameLength int64) error {
+func finishValue(dec *jsontext.Decoder, depth int, parentLength, nameLength int64) error {
 	for dec.StackDepth() > depth {
 		if _, err := dec.ReadToken(); err != nil {
 			return err
 		}
 	}
-	if dec.StackDepth() < depth {
+	if _, length := dec.StackIndex(depth - 1); dec.StackDepth() < depth || length != parentLength {
 		return ErrValueOverread
 	}
 	switch _, length := dec.StackIndex(depth); length {
